@@ -29,8 +29,25 @@ export default function WeatherRadar({ city = DEFAULT_CITY }: WeatherRadarProps)
   useEffect(() => {
     if (!expanded) return;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const scrollY = window.scrollY;
+    const isSmallScreen = window.matchMedia("(max-width: 639px)").matches;
+    const body = document.body;
+    const root = document.documentElement;
+    const previousBodyStyles = {
+      overflow: body.style.overflow,
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width,
+    };
+    const previousRootOverflow = root.style.overflow;
+
+    root.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    if (isSmallScreen) {
+      body.style.position = "fixed";
+      body.style.top = `-${scrollY}px`;
+      body.style.width = "100%";
+    }
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -40,7 +57,14 @@ export default function WeatherRadar({ city = DEFAULT_CITY }: WeatherRadarProps)
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      root.style.overflow = previousRootOverflow;
+      body.style.overflow = previousBodyStyles.overflow;
+      body.style.position = previousBodyStyles.position;
+      body.style.top = previousBodyStyles.top;
+      body.style.width = previousBodyStyles.width;
+      if (isSmallScreen) {
+        window.scrollTo(0, scrollY);
+      }
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [expanded]);
@@ -94,7 +118,7 @@ export default function WeatherRadar({ city = DEFAULT_CITY }: WeatherRadarProps)
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
             onClick={() => setExpanded(false)}
-            className="fixed inset-0 z-9999 flex items-center justify-center bg-black/75 p-0 backdrop-blur-xs lg:p-4"
+            className="fixed inset-0 z-9999 flex items-center justify-center overscroll-none bg-black/75 p-0 backdrop-blur-xs lg:p-4"
           >
             <motion.div
               key="radar-modal-card"
