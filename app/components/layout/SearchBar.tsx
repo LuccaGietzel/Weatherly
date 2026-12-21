@@ -98,7 +98,7 @@ export default function SearchBar({ onSelectCity }: SearchBarProps) {
 
   function selectCity(city: GeoCity) {
     skipNextSearchRef.current = true;
-    setQuery(getCityLabel(city));
+    setQuery("");
     setIsOpen(false);
     onSelectCity(city);
   }
@@ -168,7 +168,7 @@ export default function SearchBar({ onSelectCity }: SearchBarProps) {
             onFocus={() => suggestions.length > 0 && setIsOpen(true)}
             aria-label="Search for a city"
             placeholder="Search for a city..."
-            className="w-full min-w-0 flex-1"
+            className="w-full min-w-0 flex-1 text-base lg:text-lg 2xl:text-xl"
           />
         </label>
       </form>
@@ -196,7 +196,7 @@ export default function SearchBar({ onSelectCity }: SearchBarProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.99 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
-            className="bg-base-200 border-base-300 absolute top-full left-0 z-30 mt-1 max-h-64 w-full overflow-y-auto rounded-xl border text-sm shadow-lg sm:text-base"
+            className="bg-base-200 border-base-300 absolute top-full left-0 z-30 mt-1 max-h-64 w-full overflow-y-auto rounded-xl border p-1 text-sm shadow-lg sm:text-base"
           >
             {suggestions.map((city) => {
               const label = getCityLabel(city);

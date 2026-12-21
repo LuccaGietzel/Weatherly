@@ -318,7 +318,7 @@ export default function ContactPageClient() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="bg-base-300/60 border-base-300 w-full rounded-xl border px-3.5 py-2.5 text-xs text-white placeholder-slate-400 transition-colors outline-none focus:border-purple-400 sm:text-sm"
+                      className="bg-base-300/60 border-base-300 w-full rounded-xl border px-3.5 py-2.5 text-base text-white placeholder-slate-400 transition-colors outline-none focus:border-purple-400 sm:text-sm"
                     />
                   </div>
 
@@ -336,7 +336,7 @@ export default function ContactPageClient() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="bg-base-300/60 border-base-300 w-full rounded-xl border px-3.5 py-2.5 text-xs text-white placeholder-slate-400 transition-colors outline-none focus:border-purple-400 sm:text-sm"
+                      className="bg-base-300/60 border-base-300 w-full rounded-xl border px-3.5 py-2.5 text-base text-white placeholder-slate-400 transition-colors outline-none focus:border-purple-400 sm:text-sm"
                     />
                   </div>
                 </div>
@@ -352,7 +352,7 @@ export default function ContactPageClient() {
                     id="contact-topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    className="bg-base-300/60 border-base-300 w-full rounded-xl border px-3.5 py-2.5 text-xs text-white transition-colors outline-none focus:border-purple-400 sm:text-sm"
+                    className="bg-base-300/60 border-base-300 w-full rounded-xl border px-3.5 py-2.5 text-base text-white transition-colors outline-none focus:border-purple-400 sm:text-sm"
                   >
                     {CONTACT_CHANNELS.map((channel) => (
                       <option key={channel.topicValue} value={channel.topicValue}>
@@ -376,7 +376,7 @@ export default function ContactPageClient() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tell us what you noticed or what you’d like to see..."
-                    className="bg-base-300/60 border-base-300 w-full resize-none rounded-xl border px-3.5 py-2.5 text-xs text-white placeholder-slate-400 transition-colors outline-none focus:border-purple-400 sm:text-sm"
+                    className="bg-base-300/60 border-base-300 w-full resize-none rounded-xl border px-3.5 py-2.5 text-base text-white placeholder-slate-400 transition-colors outline-none focus:border-purple-400 sm:text-sm"
                   />
                 </div>
 

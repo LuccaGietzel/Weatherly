@@ -161,7 +161,7 @@ export default function WeatherAlerts({ city = DEFAULT_CITY, alerts }: WeatherAl
   return (
     <section
       aria-label="Weather Alerts"
-      className="bg-base-200/90 border-base-300/70 flex w-full min-w-0 flex-col justify-between gap-3 rounded-2xl border p-4 text-white shadow-sm sm:p-5"
+      className="bg-base-200/90 border-base-300/70 flex w-full min-w-0 flex-col gap-3 rounded-2xl border p-4 text-white shadow-sm sm:p-5"
     >
       <div className="flex min-h-6 items-center gap-2">
         <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400 sm:h-5 sm:w-5" />
