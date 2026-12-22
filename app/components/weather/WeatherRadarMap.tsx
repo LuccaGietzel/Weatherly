@@ -796,11 +796,22 @@ export default function WeatherRadarMap({
     };
   }, [frames, frameIndex, radarHost, interactive]);
 
+  // Play once from current position to the final ("Now") frame without repeating
   useEffect(() => {
     if (!interactive || !isPlaying || frames.length <= 1) return;
 
     const timerId = window.setInterval(() => {
-      setFrameIndex((prev) => (prev + 1) % frames.length);
+      setFrameIndex((prev) => {
+        if (prev >= frames.length - 1) {
+          setIsPlaying(false);
+          return frames.length - 1;
+        }
+        const next = prev + 1;
+        if (next >= frames.length - 1) {
+          setIsPlaying(false);
+        }
+        return next;
+      });
     }, 650);
 
     return () => window.clearInterval(timerId);
@@ -1048,6 +1059,16 @@ export default function WeatherRadarMap({
     }
   }, [radarStatus, frames.length]);
 
+  const handleTogglePlay = useCallback(() => {
+    setIsPlaying((prev) => {
+      if (prev) return false;
+      if (frames.length > 1 && frameIndex >= frames.length - 1) {
+        setFrameIndex(0);
+      }
+      return true;
+    });
+  }, [frames.length, frameIndex]);
+
   return (
     <div className="flex h-full w-full flex-col overflow-hidden">
       <div
@@ -1170,7 +1191,7 @@ export default function WeatherRadarMap({
         )}
 
         <div className="pointer-events-none absolute inset-x-3 bottom-2.5 z-[1000] flex items-center justify-center sm:bottom-3">
-          <div className="flex w-full max-w-44 items-center gap-2 rounded-full border border-white/10 bg-slate-950/80 px-2 py-1 text-[10px] font-medium text-slate-200 backdrop-blur-xs sm:max-w-64 sm:gap-2.5 sm:px-3 sm:py-1.5 sm:text-[11px]">
+          <div className="flex w-full max-w-64 items-center gap-2 rounded-full border border-white/10 bg-slate-950/80 px-2.5 py-1 text-[10px] font-medium text-slate-200 backdrop-blur-xs sm:max-w-80 sm:gap-2.5 sm:px-3 sm:py-1.5 sm:text-[11px] md:max-w-96 lg:max-w-64">
             <span className="shrink-0 text-slate-300">Light precip</span>
             <div
               className="h-1.5 flex-1 rounded-full sm:h-2"
@@ -1188,7 +1209,7 @@ export default function WeatherRadarMap({
         <div className="border-base-300 bg-base-300/60 flex h-12 shrink-0 items-center gap-2.5 border-t px-3.5 text-xs text-white sm:gap-3 sm:px-5">
           <button
             type="button"
-            onClick={() => setIsPlaying((prev) => !prev)}
+            onClick={handleTogglePlay}
             disabled={frames.length <= 1}
             aria-label={isPlaying ? "Pause radar time-lapse" : "Play radar time-lapse"}
             className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-purple-600 text-white transition-colors hover:bg-purple-500 disabled:cursor-not-allowed disabled:opacity-40"
