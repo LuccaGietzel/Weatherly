@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Maximize2, Radio, X } from "lucide-react";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { GeoCity } from "@/app/api/cities/route";
 
 const WeatherRadarMap = dynamic(() => import("./WeatherRadarMap"), {
@@ -13,6 +13,7 @@ const WeatherRadarMap = dynamic(() => import("./WeatherRadarMap"), {
 
 interface WeatherRadarProps {
   city?: GeoCity;
+  onSelectCity?: (city: GeoCity) => void;
 }
 
 const DEFAULT_CITY: GeoCity = {
@@ -23,11 +24,15 @@ const DEFAULT_CITY: GeoCity = {
   lon: -97.1385,
 };
 
-export default function WeatherRadar({ city = DEFAULT_CITY }: WeatherRadarProps) {
+export default function WeatherRadar({ city = DEFAULT_CITY, onSelectCity }: WeatherRadarProps) {
   const [expanded, setExpanded] = useState(false);
+  const backdropPointerDownRef = useRef(false);
 
   useEffect(() => {
-    if (!expanded) return;
+    if (!expanded) {
+      backdropPointerDownRef.current = false;
+      return;
+    }
 
     const scrollY = window.scrollY;
     const isSmallScreen = window.matchMedia("(max-width: 639px)").matches;
@@ -68,6 +73,11 @@ export default function WeatherRadar({ city = DEFAULT_CITY }: WeatherRadarProps)
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [expanded]);
+
+  function handleSelectCity(nextCity: GeoCity) {
+    setExpanded(false);
+    onSelectCity?.(nextCity);
+  }
 
   return (
     <>
@@ -117,7 +127,17 @@ export default function WeatherRadar({ city = DEFAULT_CITY }: WeatherRadarProps)
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
-            onClick={() => setExpanded(false)}
+            onPointerDown={(e) => {
+              backdropPointerDownRef.current = e.target === e.currentTarget;
+            }}
+            onClick={(e) => {
+              const startedOnBackdrop =
+                backdropPointerDownRef.current && e.target === e.currentTarget;
+              backdropPointerDownRef.current = false;
+              if (startedOnBackdrop) {
+                setExpanded(false);
+              }
+            }}
             className="fixed inset-0 z-9999 flex items-center justify-center overscroll-none bg-black/75 p-0 backdrop-blur-xs lg:p-4"
           >
             <motion.div
@@ -126,6 +146,9 @@ export default function WeatherRadar({ city = DEFAULT_CITY }: WeatherRadarProps)
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.16, ease: "easeOut" }}
+              onPointerDown={() => {
+                backdropPointerDownRef.current = false;
+              }}
               onClick={(e) => e.stopPropagation()}
               className="bg-base-200 border-base-300 flex h-dvh w-screen max-w-none flex-col overflow-hidden rounded-none border-0 text-white shadow-2xl lg:h-[75vh] lg:w-full lg:max-w-4xl lg:rounded-2xl lg:border"
             >
@@ -146,7 +169,11 @@ export default function WeatherRadar({ city = DEFAULT_CITY }: WeatherRadarProps)
               </div>
 
               <div className="relative z-0 flex-1 overflow-hidden">
-                <WeatherRadarMap city={city} interactive={true} />
+                <WeatherRadarMap
+                  city={city}
+                  interactive={true}
+                  onSelectCity={onSelectCity ? handleSelectCity : undefined}
+                />
               </div>
             </motion.div>
           </motion.div>

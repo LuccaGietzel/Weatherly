@@ -32,11 +32,16 @@ export default function HourlyForecast({ city = DEFAULT_CITY }: HourlyForecastPr
       className="bg-base-200/90 border-base-300/70 flex w-full min-w-0 flex-col gap-4 rounded-2xl border p-4 text-white shadow-sm sm:p-5 lg:px-6 lg:py-5"
     >
       <div className="flex min-h-6 items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
           <Clock className="h-4 w-4 shrink-0 text-purple-400 sm:h-5 sm:w-5" />
-          <h2 className="text-base leading-tight font-semibold tracking-tight sm:text-lg">
-            Hourly Forecast
-          </h2>
+          <div className="min-w-0">
+            <h2 className="text-base leading-tight font-semibold tracking-tight sm:text-lg">
+              Hourly Forecast
+            </h2>
+            <p className="text-[11px] leading-snug text-slate-400 sm:text-xs">
+              Upcoming hours; daily highs and lows cover the full day.
+            </p>
+          </div>
         </div>
 
         <div className="min-w-24 text-right">

@@ -6,8 +6,8 @@ import CurrentWeather from "./components/weather/CurrentWeather";
 import HourlyForecast from "./components/weather/HourlyForecast";
 import WeatherAlerts from "./components/weather/WeatherAlerts";
 import WeatherDetails from "./components/weather/WeatherDetails";
-import WeatherRadar from "./components/weather/WeatherRadar";
 import WeeklyForecast from "./components/weather/WeeklyForecast";
+import RadarCityLauncher from "./RadarCityLauncher";
 
 export type WeatherSearchParams = Promise<{
   city?: string;
@@ -81,7 +81,7 @@ async function DashboardContent({ searchParams }: { searchParams: WeatherSearchP
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-6">
         <CurrentWeather city={selectedCity} />
         <div className="h-80 w-full">
-          <WeatherRadar city={selectedCity} />
+          <RadarCityLauncher city={selectedCity} />
         </div>
       </section>
 
